@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-wanted-paper: #F2F0EB;
+  --color-wanted-paper-alt: #E8E5DD;
+  --color-wanted-surface: #FAF9F6;
+  --color-wanted-ink: #121212;
+  --color-wanted-muted: #52504C;
+  --color-wanted-red: #C41E22;
+  --color-wanted-red-dark: #9B1518;
+  --color-wanted-gold: #D49B08;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F2F0EB;
+    color: #121212;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #F2F0EB;
+    color: #121212;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Distressed paper/concrete grain matching the Wanted Games logo backdrop */
+.wanted-paper-bg {
+  background-color: #F2F0EB;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(255, 255, 255, 0.7) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(210, 206, 196, 0.45) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(205, 200, 190, 0.4) 0px, transparent 55%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Subtle dark distressed surface matching the black ink & grunge stamp in the logo */
+.wanted-ink-bg {
+  background-color: #121212;
+  background-image:
+    radial-gradient(at 20% 0%, rgba(196, 30, 34, 0.14) 0px, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grainDark'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grainDark)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Subtle stamp frame border echoing the rectangular red-and-black border in photo 1 */
+.wanted-stamp-frame {
+  border: 2px solid #121212;
+  box-shadow: 4px 4px 0px #C41E22;
+}
+
+.wanted-stamp-frame-subtle {
+  border: 1.5px solid #121212;
+  box-shadow: 3px 3px 0px #121212;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Wanted Games",
+  "description": "Loja especializada em consoles novos e seminovos, jogos e acessórios no Viaduto Santa Ifigênia, São Paulo - SP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
